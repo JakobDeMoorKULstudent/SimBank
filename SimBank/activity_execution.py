@@ -201,7 +201,10 @@ class ActivityExecutioner():
             interest_rate = max(interest_rate, min_interest_rate)
             three_levels = [0.07, 0.08, 0.09]
             interest_rate = min(three_levels, key=lambda x:abs(x-interest_rate))
-            if intervention_info["RCT"]:
+            # rng edit: only randomise the first-offer interest rate in RCT logs when the interest rate is itself the
+            # intervention (set_ir_3_levels). Before, it was randomised in every RCT log (e.g. choose_procedure,
+            # time_contact_HQ), unlike bank logs and inference mode, which use the bank's interest-rate rule above.
+            if intervention_info["RCT"] and any(n in intervention_info["name"] for n in ["set_ir_3_levels"]):
                 interest_rate = self.random_obj.choice(three_levels)
 
         return interest_rate, min_interest_rate, df
