@@ -66,4 +66,6 @@ Download the data for the experiments from [Google Drive](https://drive.google.c
 
 Put the data in the ```data/``` folder. Now, the results from the paper can be reproduced by setting the ```path``` variable in the config/config.py file to your directory and running the appropriate script.
 
+**Note on reproducibility.** After publication, the generation of RCT data in the simulator was corrected (commit "rng edit"). Datasets generated with the current code therefore differ from those used in the paper. To reproduce the paper's results exactly, use the datasets provided above, or the code from before the "rng edit" commit.
+
 Download the results of the experiments from [Google Drive](https://drive.google.com/drive/folders/1gx3aofKYhbKT-KOOlQxflRlOmR2Ku4y5?usp=sharing). 
